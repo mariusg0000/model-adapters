@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 24,
+  "revision": 25,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -1564,6 +1564,23 @@
             "max"
           ],
           "protocol": "openai-responses-api"
+        },
+        "gemini-4-argon": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high"
+          ]
+        },
+        "gemini-4-carbon": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high"
+          ]
         },
         "gemini-4-hydrogen": {
           "tools": true,
