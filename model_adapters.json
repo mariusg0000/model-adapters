@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 25,
+  "revision": 26,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -125,6 +125,17 @@
         "include_reasoning_content": true
       },
       "models": {
+        "beam-contributor": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
         "beam-free": {
           "tools": true,
           "reasoning": true,
@@ -297,7 +308,7 @@
             "high"
           ]
         },
-        "hy4-flash-free": {
+        "hy4-flash": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
@@ -314,10 +325,6 @@
           ]
         },
         "iceman-contributor-free": {
-          "tools": true,
-          "reasoning": true
-        },
-        "kimi-k2.7-code": {
           "tools": true,
           "reasoning": true
         },
@@ -488,6 +495,10 @@
             "xhigh",
             "max"
           ]
+        },
+        "step-5": {
+          "tools": true,
+          "reasoning": true
         },
         "step-5-preview": {
           "tools": true,
@@ -1151,15 +1162,6 @@
             "high"
           ]
         },
-        "inclusionai/ling-3.1-flash:free": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": [
-            "low",
-            "medium",
-            "high"
-          ]
-        },
         "meituan/LongCat-2.0": {
           "tools": true,
           "reasoning": true
@@ -1311,10 +1313,6 @@
           "tools": true,
           "reasoning": true
         },
-        "poolside/laguna-s-2.1-free": {
-          "tools": true,
-          "reasoning": true
-        },
         "recursive/flint-v1.0:free": {
           "tools": true,
           "reasoning": true,
@@ -1322,17 +1320,6 @@
             "low",
             "medium",
             "high"
-          ]
-        },
-        "reflection/beam:free": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
           ]
         },
         "sakana/fugu-ultra": {
