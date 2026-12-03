@@ -1,14 +1,14 @@
 # Catalog generator
 
-WHAT: `model_adapters.json` is generated from models.dev plus the hand-written `overrides.json`, and a
-GitHub Action regenerates and commits it daily, on manual dispatch, and on push to `main`.
+WHAT: `model_adapters.json` is generated locally from models.dev plus the hand-written `overrides.json`
+and pushed; there is no CI or scheduled regeneration.
 HOW: `scripts/generate.py` (stdlib) maps models.dev model facts to the unchanged schema
 (`schema_version` 1), applies the overrides, validates with `scripts/validate.py`, and raises `revision`
 only when the providers change.
 
 ## Scope
 
-Generation, the overrides layer, the daily workflow, and the editing procedure. The schema and the
+Generation, the overrides layer, and the update procedure. The schema and the
 consumers (FluxAI hub, BlazeAI) are unchanged; they read the catalog as before.
 
 ## Behavior and Contracts
@@ -32,13 +32,10 @@ consumers (FluxAI hub, BlazeAI) are unchanged; they read the catalog as before.
 - Output: models sorted by id per provider, 2-space JSON. Equal providers leave the file untouched
   (exit 0, "unchanged"); otherwise `revision` is the current one plus 1. Any fetch, validation, or
   unknown-provider error exits 1 and leaves the file unchanged.
-- Workflow `.github/workflows/generate.yml`: cron `17 3 * * *`, `workflow_dispatch`, push to `main`;
-  runs the generator tests, generates, validates, and commits only `model_adapters.json` as
-  `github-actions[bot]` ("Update catalog from models.dev (revision N)") when it changed; one run at a
-  time (concurrency group `generate-catalog`).
-- Editing procedure: `model_adapters.json` is never edited by hand. A correction, a live-tested level,
-  a consumer option, or a model models.dev lacks goes in `overrides.json`; then `git pull` (the Action
-  commits too), `scripts/generate.py`, commit, push.
+- Update procedure: `model_adapters.json` is never edited by hand. A correction, a live-tested level,
+  a consumer option, or a model models.dev lacks goes in `overrides.json`. Every update, including a
+  plain refresh from models.dev, is `git pull`, the generator tests, `scripts/generate.py`, commit,
+  push, all from a local checkout.
 
 ## Integration and Constraints
 
@@ -47,11 +44,11 @@ consumers (FluxAI hub, BlazeAI) are unchanged; they read the catalog as before.
 - OpenRouter is limited to the `only` list, so the large models.dev OpenRouter catalog does not enter.
 - Current hand-kept data: all Codex OAuth models; opencode-go provider options and the live-tested
   `max` level of `gemini-4-argon`; OpenRouter `~typesafe/jev-latest`.
-- A model retired by models.dev disappears from both consumers after the next run; a consumer source
+- A model retired by models.dev disappears from both consumers after the next pushed regeneration; a consumer source
   that still names it no longer resolves.
 
 ## References
 
-- `scripts/generate.py`, `scripts/test_generate.py`, `overrides.json`, `.github/workflows/generate.yml`,
-  `scripts/validate.py`, `README.md`.
+- `scripts/generate.py`, `scripts/test_generate.py`, `overrides.json`, `scripts/validate.py`,
+  `README.md`.
 - Design: [catalog-generator.md](../design/catalog-generator.md).

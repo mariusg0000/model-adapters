@@ -58,16 +58,18 @@ Model data is added or changed only here; consumers keep no model facts of their
   models of that models.dev provider, or only the ids in `only`; one without it (Codex OAuth) is
   written by hand. Provider fields are copied as written; an override model is merged field by field
   over the generated one (override wins) or added as written when models.dev lacks it.
-- A GitHub Action (`.github/workflows/generate.yml`) runs the tests and the generator daily, on manual
-  dispatch, and on every push to `main`, and commits the catalog when it changed.
+- There is no CI or scheduled job: every update, including a refresh from models.dev, is generated
+  locally and pushed.
 
 ## Changing models
 
-Corrections, live-tested levels, consumer options, and models models.dev lacks go in `overrides.json`:
+Corrections, live-tested levels, consumer options, and models models.dev lacks go in `overrides.json`.
+A plain refresh from models.dev skips the edit:
 
 ```
-git pull                                      # the Action commits the catalog too
+git pull
 # edit overrides.json
+python3 -m unittest discover -s scripts -p 'test_*.py'
 python3 scripts/generate.py                   # regenerates and validates model_adapters.json
 git commit -am "..." && git push
 ```

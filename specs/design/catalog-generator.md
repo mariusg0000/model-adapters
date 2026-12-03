@@ -1,7 +1,7 @@
 # Catalog generator
 
 WHAT: `model_adapters.json` is generated from models.dev plus a small hand-written `overrides.json`,
-and a daily GitHub Action keeps it current.
+regenerated locally and pushed.
 HOW: `scripts/generate.py` maps models.dev model facts to the unchanged schema (`schema_version` 1),
 applies the overrides, validates, and raises `revision` only when the content changes.
 
@@ -39,7 +39,7 @@ small layer (live-tested corrections, providers absent from models.dev, consumer
   `limit.output` for `anthropic-messages` models.
 - Models models.dev marks deprecated are kept (still served); a model leaves the catalog when models.dev
   drops it. An `only` id missing from models.dev is skipped with a note, so a retired model never breaks
-  the daily run.
+  a run.
 - Overrides: provider fields other than `models_dev` and `models` are copied as written; each override
   model is merged field by field over the generated entry (the override wins); an override model absent
   from models.dev is added as written.
@@ -55,7 +55,10 @@ nothing.
 
 **Implemented:** [catalog-generator.md](../implemented/catalog-generator.md).
 
-### [X] Daily GitHub Action
+### [X] Daily GitHub Action (removed)
+
+**Removed 2026-12-03:** by user decision, every update is made from the local project and pushed; the
+workflow and its bot commits are gone, so the local checkout is the only writer of the catalog.
 
 **Description:** a workflow runs on a daily schedule, on manual dispatch, and on push to `main`: it runs
 the generator tests, generates, validates, and commits and pushes `model_adapters.json` only when it
