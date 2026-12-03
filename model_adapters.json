@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 26,
+  "revision": 27,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -676,6 +676,17 @@
             "low",
             "high",
             "xhigh"
+          ]
+        },
+        "amazon/ergo-1.0": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
           ]
         },
         "claude-fable-5": {
@@ -1357,6 +1368,17 @@
             "high"
           ]
         },
+        "stepfun/Step-5": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
         "stepfun/Step-5-Preview": {
           "tools": true,
           "reasoning": true,
@@ -1519,6 +1541,15 @@
           ]
         },
         "zai-org/GLM-5.3": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
+        "zai-org/GLM-5.4": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [

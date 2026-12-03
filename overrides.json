@@ -145,6 +145,11 @@
           "reasoning": true,
           "reasoning_levels": ["low", "high", "xhigh"]
         },
+        "amazon/ergo-1.0": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": ["low", "medium", "high", "xhigh", "max"]
+        },
         "deepseek/deepseek-v4.1-flash-ultrafast": {
           "tools": true,
           "reasoning": true,
@@ -185,6 +190,11 @@
           "reasoning": true,
           "reasoning_levels": ["low", "medium", "high"]
         },
+        "stepfun/Step-5": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": ["low", "medium", "high", "xhigh", "max"]
+        },
         "tencent/hy4": {
           "tools": true,
           "reasoning": true,
@@ -208,6 +218,11 @@
         "zai-org/GLM-5.1": {
           "tools": true,
           "reasoning": true
+        },
+        "zai-org/GLM-5.4": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": ["low", "high", "max"]
         }
       }
     },
