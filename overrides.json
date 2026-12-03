@@ -210,11 +210,6 @@
           "reasoning": true,
           "reasoning_levels": ["low", "medium", "high", "max"]
         },
-        "thinkingmachines/inkling-2-small:free": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": ["low", "medium", "high", "max"]
-        },
         "zai-org/GLM-5.1": {
           "tools": true,
           "reasoning": true
