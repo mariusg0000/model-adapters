@@ -80,7 +80,7 @@
     "openrouter": {
       "models_dev": {
         "provider": "openrouter",
-        "only": ["google/gemini-nano-banana-2.1", "google/gemini-3.8-flash", "google/gemini-4-hydrogen"]
+        "only": ["google/gemini-nano-banana-2.1", "google/gemini-3.8-flash", "google/gemini-4-hydrogen", "deepseek/deepseek-v4.1-flash-1017"]
       },
       "auth_type": "api_key",
       "default_protocol": "openai-chat",
