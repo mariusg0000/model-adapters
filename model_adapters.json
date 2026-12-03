@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 28,
+  "revision": 29,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -528,6 +528,25 @@
         "openai-chat": "https://openrouter.ai/api/v1"
       },
       "models": {
+        "google/gemini-3.8-flash": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "google/gemini-4-hydrogen": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        },
         "google/gemini-nano-banana-2.1": {
           "tools": true,
           "reasoning": true,
