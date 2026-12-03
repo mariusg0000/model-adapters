@@ -97,6 +97,11 @@
           "tools": true,
           "reasoning": true,
           "reasoning_levels": ["low", "high", "max"]
+        },
+        "@preset/hydrogen": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": ["low", "medium", "high", "xhigh"]
         }
       }
     },

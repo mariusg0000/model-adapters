@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 31,
+  "revision": 32,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -544,6 +544,16 @@
             "low",
             "high",
             "max"
+          ]
+        },
+        "@preset/hydrogen": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
           ]
         },
         "deepseek/deepseek-v4.1-flash-1017": {
