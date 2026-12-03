@@ -92,6 +92,11 @@
         "~typesafe/jev-latest": {
           "tools": true,
           "reasoning": true
+        },
+        "@preset/deepseek-flash": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": ["low", "high", "max"]
         }
       }
     },
