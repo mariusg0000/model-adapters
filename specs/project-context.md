@@ -11,6 +11,11 @@ Versioning: none
 - This repository is the only place where model data is added or changed. FluxAI and BlazeAI
   never edit it and never keep their own model facts; a model change starts here.
 - A new protocol value needs support in the consumers first: both reject an unknown protocol.
+- The GitHub Action commits `model_adapters.json` itself (daily and after every push), so the
+  local branch falls behind: `git pull` before any change. If a push is still rejected, rebase,
+  then regenerate the catalog from the remote copy (`git checkout @{u} -- model_adapters.json`,
+  `scripts/generate.py`) so the new content gets its own `revision`; never push an auto-merged
+  catalog.
 - No credential fields in the catalog. Provider endpoints (per protocol, optional `{model}` placeholder), title and session header are hand-written in `overrides.json`.
 - Every content change increments `revision`; breaking schema changes bump `schema_version` and
   must be coordinated with both consumers.
