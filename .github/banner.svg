@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="model-adapters — shared model and protocol catalog for BlazeAI and FluxAI">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#14213D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+  <circle cx="1060" cy="40" r="190" fill="#38BDF8" opacity="0.08"/>
+  <circle cx="90" cy="330" r="150" fill="#818CF8" opacity="0.07"/>
+  <circle cx="240" cy="70" r="3" fill="#38BDF8" opacity="0.5"/>
+  <circle cx="980" cy="120" r="3" fill="#38BDF8" opacity="0.4"/>
+  <circle cx="880" cy="300" r="2.5" fill="#818CF8" opacity="0.5"/>
+  <circle cx="320" cy="310" r="2.5" fill="#818CF8" opacity="0.4"/>
+  <text x="600" y="128" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="-1"><tspan fill="#E2E8F0">model-</tspan><tspan fill="#38BDF8">adapters</tspan></text>
+  <text x="600" y="172" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="23" fill="#94A3B8">Shared model and protocol catalog for BlazeAI and FluxAI</text>
+  <rect x="520" y="194" width="160" height="3" rx="1.5" fill="#38BDF8" opacity="0.6"/>
+  <g font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="19" fill="#E2E8F0" text-anchor="middle">
+    <rect x="128" y="225" width="175" height="52" rx="10" fill="#16213A" stroke="#2E3B5C" stroke-width="1"/>
+    <text x="215" y="258">models.dev</text>
+    <rect x="347" y="225" width="200" height="52" rx="10" fill="#16213A" stroke="#2E3B5C" stroke-width="1"/>
+    <text x="447" y="258">overrides.json</text>
+    <rect x="582" y="225" width="240" height="52" rx="10" fill="#16213A" stroke="#2E3B5C" stroke-width="1"/>
+    <text x="702" y="258">model_adapters.json</text>
+    <rect x="857" y="225" width="215" height="52" rx="10" fill="#16213A" stroke="#2E3B5C" stroke-width="1"/>
+    <text x="964" y="258">BlazeAI · FluxAI</text>
+  </g>
+  <text x="325" y="259" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="22" fill="#64748B">+</text>
+  <g stroke="#38BDF8" stroke-width="2" fill="#38BDF8" opacity="0.8">
+    <line x1="551" y1="251" x2="572" y2="251"/>
+    <polygon points="572,251 562,246 562,256" stroke="none"/>
+    <line x1="826" y1="251" x2="847" y2="251"/>
+    <polygon points="847,251 837,246 837,256" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+name: Update catalog
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-catalog
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Run tests
+        run: python -m unittest discover -s scripts -p 'test_*.py'
+      - name: Regenerate catalog from models.dev
+        run: python scripts/generate.py
+      - name: Commit and push updated catalog
+        run: |
+          if git diff --quiet -- model_adapters.json; then
+            echo "Catalog unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          revision=$(python -c "import json; print(json.load(open('model_adapters.json'))['revision'])")
+          git add model_adapters.json
+          git commit -m "Refresh catalog from models.dev (revision $revision)"
+          git push
