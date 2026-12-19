@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 38,
+  "revision": 39,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -1257,6 +1257,17 @@
             "xhigh"
           ]
         },
+        "google/gemini-helium": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        },
         "google/gemini-nano-banana-2.1": {
           "tools": true,
           "reasoning": true,
@@ -1679,6 +1690,16 @@
             "max"
           ]
         },
+        "moonshotai/kimi-k3:tee": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "morph/morph-v3-fast": {
           "tools": false,
           "reasoning": false
@@ -1688,6 +1709,10 @@
           "reasoning": false
         },
         "motif-technologies/motif-3": {
+          "tools": true,
+          "reasoning": true
+        },
+        "nex-agi/nex-ic": {
           "tools": true,
           "reasoning": true
         },
@@ -2309,6 +2334,24 @@
           "tools": false,
           "reasoning": true
         },
+        "prime-intellect/intellect-4": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
+        "prime-intellect/intellect-4:free": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "prism-ml/ternary-bonsai-2-27b": {
           "tools": true,
           "reasoning": true,
@@ -2879,15 +2922,7 @@
           "tools": true,
           "reasoning": true
         },
-        "z-ai/glm-4.5": {
-          "tools": true,
-          "reasoning": true
-        },
         "z-ai/glm-4.5-air": {
-          "tools": true,
-          "reasoning": true
-        },
-        "z-ai/glm-4.5v": {
           "tools": true,
           "reasoning": true
         },
@@ -2908,10 +2943,6 @@
           "reasoning": true
         },
         "z-ai/glm-5": {
-          "tools": true,
-          "reasoning": true
-        },
-        "z-ai/glm-5-turbo": {
           "tools": true,
           "reasoning": true
         },
@@ -3106,16 +3137,18 @@
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
+            "minimal",
             "low",
             "medium",
             "high",
             "xhigh"
           ]
         },
-        "~google/gemini-hydrogen-latest": {
+        "~google/gemini-helium-latest": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
+            "minimal",
             "low",
             "medium",
             "high",
@@ -3142,6 +3175,16 @@
           ]
         },
         "~moonshotai/kimi-latest": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ]
+        },
+        "~moonshotai/kimi-latest:tee": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
