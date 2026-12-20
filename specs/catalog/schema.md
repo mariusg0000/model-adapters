@@ -13,7 +13,7 @@ The catalog document structure, protocol values, and validation rules. How the c
 
 - Root: `schema_version` (must be 1), `revision` (positive integer, raised by the generator on every content change), and `providers` (non-empty object).
 - Provider: `auth_type` (`api_key` or `oauth`), `default_protocol`, `title`, `endpoints`, and `models` are required; `session_header`, `openai_chat`, `responses`, and `anthropic` are optional.
-- Model: `tools` and `reasoning` (booleans) are required; `reasoning_levels`, `protocol`, `openai_chat`, `responses`, and `anthropic` are optional. A model `protocol` overrides the provider `default_protocol`.
+- Model: `tools` and `reasoning` (booleans) are required; `reasoning_levels`, `protocol`, `openai_chat`, `responses`, `anthropic`, and `context_tokens` are optional. A model `protocol` overrides the provider `default_protocol`. `context_tokens` is a positive integer: the model's total context window (input + output) in tokens.
 - Protocols: `openai-chat`, `openai-responses` (the Codex OAuth dialect), `openai-responses-api` (the standard API-key dialect), `anthropic-messages`, and `google-generate-content` (the native Gemini `generateContent` API).
 - `openai_chat` holds booleans `include_stream_usage` and `include_reasoning_content`; `responses` holds boolean `lite`; `anthropic` holds positive integer `max_tokens`.
 - `endpoints` maps a protocol to its https base URL; an endpoint is required for the provider's `default_protocol` and for every per-model `protocol` in use.

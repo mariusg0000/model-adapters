@@ -22,7 +22,7 @@ SAMPLE_MODEL_ID = "sample-model"
 
 PROVIDER_FIELDS = {"title", "auth_type", "default_protocol", "endpoints", "session_header",
                    "openai_chat", "responses", "anthropic", "models"}
-MODEL_FIELDS = {"tools", "reasoning", "reasoning_levels", "protocol", "openai_chat", "responses", "anthropic"}
+MODEL_FIELDS = {"tools", "reasoning", "reasoning_levels", "protocol", "openai_chat", "responses", "anthropic", "context_tokens"}
 CHAT_FIELDS = {"include_stream_usage", "include_reasoning_content"}
 
 
@@ -127,6 +127,8 @@ def check_model(where, name, model, provider, errors):
     for k in ("tools", "reasoning"):
         if not isinstance(model.get(k), bool):
             errors.append(f"{where}.{k}: required boolean")
+    if "context_tokens" in model and not (is_int(model["context_tokens"]) and model["context_tokens"] > 0):
+        errors.append(f"{where}.context_tokens: must be a positive integer")
     if "reasoning_levels" in model:
         check_levels(where, model, errors)
     if "protocol" in model and model["protocol"] not in PROTOCOLS:

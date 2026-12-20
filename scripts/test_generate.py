@@ -66,6 +66,17 @@ class FieldMapping(unittest.TestCase):
         self.assertNotIn("reasoning_levels", entry)
         self.assertIs(entry["reasoning"], False)
 
+    def test_context_tokens_from_limit_context(self):
+        entry = one_model_providers(mdev_model(limit={"context": 1048576, "output": 65536}))
+        self.assertEqual(entry["context_tokens"], 1048576)
+
+    def test_context_tokens_absent_without_positive_integer_limit_context(self):
+        for limit in ({}, {"context": 0}, {"context": -1}, {"context": True}, {"context": "1048576"}):
+            with self.subTest(limit=limit):
+                entry = one_model_providers(mdev_model(limit=limit))
+                self.assertNotIn("context_tokens", entry)
+        self.assertNotIn("context_tokens", one_model_providers(mdev_model()))
+
 
 class Protocol(unittest.TestCase):
     def test_model_npm_beats_provider_npm(self):
@@ -330,6 +341,19 @@ class ProviderFieldValidation(unittest.TestCase):
     def test_missing_title_is_error(self):
         errors = validate.validate(catalog_with_provider(title=None))
         self.assertTrue(any("providers.p.title" in e for e in errors), errors)
+
+    def test_valid_context_tokens_passes(self):
+        catalog = catalog_with_provider()
+        catalog["providers"]["p"]["models"]["m"]["context_tokens"] = 1048576
+        self.assertEqual(validate.validate(catalog), [])
+
+    def test_invalid_context_tokens_is_error(self):
+        for value in (0, -1, True, "1048576", 1.5):
+            with self.subTest(value=value):
+                catalog = catalog_with_provider()
+                catalog["providers"]["p"]["models"]["m"]["context_tokens"] = value
+                errors = validate.validate(catalog)
+                self.assertTrue(any("context_tokens" in e for e in errors), errors)
 
 
 if __name__ == "__main__":

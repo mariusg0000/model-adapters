@@ -53,11 +53,15 @@ def generated_model(mdev_model, mdev_provider, default_protocol):
         levels = effort_levels(mdev_model)
         if levels:
             entry["reasoning_levels"] = levels
+    limit = mdev_model.get("limit") or {}
+    context = limit.get("context")
+    if isinstance(context, int) and not isinstance(context, bool) and context > 0:
+        entry["context_tokens"] = context
     protocol = sdk_protocol(mdev_model, mdev_provider)
     if protocol != default_protocol:
         entry["protocol"] = protocol
     if protocol == "anthropic-messages":
-        output = (mdev_model.get("limit") or {}).get("output")
+        output = limit.get("output")
         if output is not None:
             entry["anthropic"] = {"max_tokens": output}
     return entry

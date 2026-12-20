@@ -37,6 +37,7 @@ curl -s https://raw.githubusercontent.com/mariusg0000/model-adapters/main/model_
     "models": { "<exact model id>": {
         "tools": bool, "reasoning": bool,
         "reasoning_levels": ["low", ...],        // optional, needs reasoning=true
+        "context_tokens": <positive int>,        // optional, total context window (input + output)
         "protocol": "<one of the five>",         // optional override
         "openai_chat" / "responses" / "anthropic": { ... }   // optional overrides
     } } } } }
@@ -67,7 +68,7 @@ Model data is added or changed only here; consumers keep no model facts of their
 
 - `scripts/generate.py` (Python 3, standard library only — no dependencies) takes the models of each provider from [models.dev](https://models.dev)
   (`tool_call`, `reasoning`, the `effort` reasoning levels, the protocol from the model's SDK package,
-  `max_tokens` from `limit.output`), applies `overrides.json`, validates, and raises `revision` only
+  `max_tokens` from `limit.output`, `context_tokens` from `limit.context`), applies `overrides.json`, validates, and raises `revision` only
   when the content changes. A model models.dev drops leaves the catalog.
 - `overrides.json` lists the providers and their order. A provider with a `models_dev` block takes all
   models of that models.dev provider, or only the ids in `only`; one without it (Codex OAuth and
