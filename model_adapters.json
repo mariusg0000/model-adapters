@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 39,
+  "revision": 40,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -261,6 +261,15 @@
             "max"
           ]
         },
+        "glm-5.3-fast": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "glm-5.3-flash": {
           "tools": true,
           "reasoning": true,
@@ -365,6 +374,15 @@
           ]
         },
         "kimi-k3.1-pro": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
+        "kimi-k3.1-pro-fast": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
@@ -670,25 +688,11 @@
         },
         "amazon/ergo-1.0": {
           "tools": true,
-          "reasoning": true,
-          "reasoning_levels": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ]
+          "reasoning": true
         },
         "amazon/ergo-1.0:tee": {
           "tools": true,
-          "reasoning": true,
-          "reasoning_levels": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ]
+          "reasoning": true
         },
         "amazon/nova-2-lite-v1": {
           "tools": true,
@@ -1465,6 +1469,16 @@
             "high",
             "xhigh",
             "max"
+          ]
+        },
+        "meta/muse-glimmer-1.5": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
           ]
         },
         "meta/muse-glimmer-30b": {
