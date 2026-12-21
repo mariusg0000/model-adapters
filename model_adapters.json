@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 41,
+  "revision": 42,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -3177,6 +3177,18 @@
           ],
           "context_tokens": 1048576
         },
+        "thinkingmachines/inkling-2-small:tee": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "max"
+          ],
+          "context_tokens": 524288
+        },
         "thinkingmachines/inkling-small": {
           "tools": true,
           "reasoning": true,
@@ -3432,6 +3444,16 @@
           "context_tokens": 1000000
         },
         "z-ai/glm-5.3:free": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "context_tokens": 1048576
+        },
+        "z-ai/glm-5.3:tee": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
@@ -3735,6 +3757,16 @@
           "context_tokens": 1048576
         },
         "~z-ai/glm-latest": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "context_tokens": 1048576
+        },
+        "~z-ai/glm-latest:tee": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
