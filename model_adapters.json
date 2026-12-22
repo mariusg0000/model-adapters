@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 42,
+  "revision": 43,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -902,6 +902,18 @@
           ],
           "context_tokens": 1000000
         },
+        "anthropic/claude-opus-5.6": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "context_tokens": 1000000
+        },
         "anthropic/claude-sonnet-4.5": {
           "tools": true,
           "reasoning": true,
@@ -933,6 +945,18 @@
           "context_tokens": 1000000
         },
         "anthropic/claude-sonnet-5.5": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "context_tokens": 1000000
+        },
+        "anthropic/claude-sonnet-5.6": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
@@ -1913,6 +1937,17 @@
           ],
           "context_tokens": 1048576
         },
+        "moonshotai/kimi-k3.1-pro:tee": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ],
+          "context_tokens": 1048576
+        },
         "moonshotai/kimi-k3:tee": {
           "tools": true,
           "reasoning": true,
@@ -2596,6 +2631,20 @@
           ],
           "context_tokens": 1048576
         },
+        "particle-ai/particle-1:free": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "context_tokens": 1048576
+        },
         "perceptron/perceptron-mk1": {
           "tools": false,
           "reasoning": true,
@@ -3080,6 +3129,19 @@
             "max"
           ],
           "context_tokens": 1048576
+        },
+        "subquadratic/subq-savant-1.5": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "context_tokens": 4194304
         },
         "tencent/hy-mt2-1.8b": {
           "tools": false,
@@ -3649,6 +3711,17 @@
           "context_tokens": 1048576
         },
         "~moonshotai/kimi-pro-latest": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ],
+          "context_tokens": 1048576
+        },
+        "~moonshotai/kimi-pro-latest:tee": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
