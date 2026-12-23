@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 43,
+  "revision": 44,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -409,6 +409,16 @@
           "context_tokens": 1048576
         },
         "kimi-k3.1-pro-fast": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "context_tokens": 1048576
+        },
+        "kimi-k3.2-flash": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
@@ -1549,11 +1559,6 @@
           ],
           "context_tokens": 131072
         },
-        "inclusionai/ling-3.0-flash": {
-          "tools": true,
-          "reasoning": true,
-          "context_tokens": 262144
-        },
         "inclusionai/ling-3.1-flash": {
           "tools": true,
           "reasoning": true,
@@ -1975,16 +1980,6 @@
           "context_tokens": 262144
         },
         "nex-agi/nex-ic": {
-          "tools": true,
-          "reasoning": true,
-          "context_tokens": 262144
-        },
-        "nousresearch/hermes-4-405b": {
-          "tools": false,
-          "reasoning": true,
-          "context_tokens": 131072
-        },
-        "nvidia/nemotron-3-nano-30b-a3b": {
           "tools": true,
           "reasoning": true,
           "context_tokens": 262144
@@ -3097,11 +3092,6 @@
           "tools": false,
           "reasoning": false,
           "context_tokens": 1000000
-        },
-        "scaledown/toolcall-fast:free": {
-          "tools": true,
-          "reasoning": false,
-          "context_tokens": 100000
         },
         "scaledown/toolcall:free": {
           "tools": true,
