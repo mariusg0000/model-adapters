@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 44,
+  "revision": 45,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -671,7 +671,29 @@
           ],
           "context_tokens": 1000000
         },
+        "subq-savant-1.4": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "context_tokens": 4194304,
+          "protocol": "openai-responses-api"
+        },
         "subq-savant-1.4-free": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "context_tokens": 4194304,
+          "protocol": "openai-responses-api"
+        },
+        "subq-savant-1.5": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
@@ -2608,8 +2630,8 @@
           "context_tokens": 1000000
         },
         "openrouter/pareto-code": {
-          "tools": false,
-          "reasoning": false,
+          "tools": true,
+          "reasoning": true,
           "context_tokens": 2000000
         },
         "particle-ai/particle-1": {
@@ -3093,6 +3115,11 @@
           "reasoning": false,
           "context_tokens": 1000000
         },
+        "scaledown/toolcall-fast": {
+          "tools": true,
+          "reasoning": false,
+          "context_tokens": 100000
+        },
         "scaledown/toolcall:free": {
           "tools": true,
           "reasoning": false,
@@ -3161,6 +3188,15 @@
         "tencent/hy4-flash": {
           "tools": true,
           "reasoning": true,
+          "context_tokens": 1048576
+        },
+        "tencent/hy4.1-flash": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "none",
+            "high"
+          ],
           "context_tokens": 1048576
         },
         "thedrummer/cydonia-24b-v4.1": {
