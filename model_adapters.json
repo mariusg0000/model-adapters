@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 45,
+  "revision": 46,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -3269,19 +3269,6 @@
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
-            "minimal",
-            "low",
-            "medium",
-            "high",
-            "max"
-          ],
-          "context_tokens": 524288
-        },
-        "thinkingmachines/inkling-small": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": [
-            "none",
             "minimal",
             "low",
             "medium",
