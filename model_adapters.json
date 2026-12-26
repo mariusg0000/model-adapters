@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 46,
+  "revision": 47,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -1975,6 +1975,18 @@
           ],
           "context_tokens": 1048576
         },
+        "moonshotai/kimi-k3.2-flash": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "context_tokens": 1048576
+        },
         "moonshotai/kimi-k3:tee": {
           "tools": true,
           "reasoning": true,
@@ -3191,6 +3203,15 @@
           "context_tokens": 1048576
         },
         "tencent/hy4.1-flash": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "none",
+            "high"
+          ],
+          "context_tokens": 1048576
+        },
+        "tencent/hy4.1-flash:tee": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
