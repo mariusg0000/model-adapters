@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 47,
+  "revision": 48,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -1121,6 +1121,11 @@
           "reasoning": true,
           "context_tokens": 163840
         },
+        "deepseek/deepseek-v3.2:tee": {
+          "tools": true,
+          "reasoning": true,
+          "context_tokens": 163840
+        },
         "deepseek/deepseek-v4-flash": {
           "tools": true,
           "reasoning": true,
@@ -1708,6 +1713,17 @@
           ],
           "context_tokens": 1048576
         },
+        "meta/muse-glimmer-1.5:tee": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "context_tokens": 1048576
+        },
         "meta/muse-glimmer-30b": {
           "tools": true,
           "reasoning": true,
@@ -1893,6 +1909,11 @@
           "reasoning": false,
           "context_tokens": 131072
         },
+        "mistralai/mistral-nemo:tee": {
+          "tools": true,
+          "reasoning": false,
+          "context_tokens": 131072
+        },
         "mistralai/mistral-small-24b-instruct-2501": {
           "tools": false,
           "reasoning": false,
@@ -1983,17 +2004,6 @@
             "medium",
             "high",
             "xhigh",
-            "max"
-          ],
-          "context_tokens": 1048576
-        },
-        "moonshotai/kimi-k3:tee": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": [
-            "none",
-            "low",
-            "high",
             "max"
           ],
           "context_tokens": 1048576
@@ -2606,6 +2616,16 @@
           ],
           "context_tokens": 131072
         },
+        "openai/gpt-oss-120b:tee": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "context_tokens": 131072
+        },
         "openai/gpt-oss-20b": {
           "tools": true,
           "reasoning": true,
@@ -2791,6 +2811,11 @@
           "reasoning": false,
           "context_tokens": 262144
         },
+        "qwen/qwen3-30b-a3b-instruct-2507:tee": {
+          "tools": true,
+          "reasoning": false,
+          "context_tokens": 262144
+        },
         "qwen/qwen3-32b": {
           "tools": true,
           "reasoning": true,
@@ -2816,6 +2841,11 @@
           "reasoning": false,
           "context_tokens": 262144
         },
+        "qwen/qwen3-coder-next:tee": {
+          "tools": true,
+          "reasoning": false,
+          "context_tokens": 262144
+        },
         "qwen/qwen3-next-80b-a3b-instruct": {
           "tools": true,
           "reasoning": false,
@@ -2827,6 +2857,11 @@
           "context_tokens": 262144
         },
         "qwen/qwen3-vl-30b-a3b-instruct": {
+          "tools": true,
+          "reasoning": false,
+          "context_tokens": 262144
+        },
+        "qwen/qwen3-vl-30b-a3b-instruct:tee": {
           "tools": true,
           "reasoning": false,
           "context_tokens": 262144
@@ -3723,17 +3758,6 @@
           "context_tokens": 1048576
         },
         "~moonshotai/kimi-latest": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": [
-            "none",
-            "low",
-            "high",
-            "max"
-          ],
-          "context_tokens": 1048576
-        },
-        "~moonshotai/kimi-latest:tee": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [
