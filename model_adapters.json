@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
-  "revision": 48,
+  "revision": 50,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
       "default_protocol": "openai-responses",
       "title": "Codex (ChatGPT)",
+      "client_version": "0.180.0",
       "endpoints": {
         "openai-responses": "https://chatgpt.com/backend-api/codex"
       },
@@ -13,17 +14,6 @@
         "lite": false
       },
       "models": {
-        "gpt-5.5": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": [
-            "none",
-            "low",
-            "medium",
-            "high",
-            "xhigh"
-          ]
-        },
         "gpt-6-astra": {
           "tools": true,
           "reasoning": true,
@@ -34,7 +24,8 @@
             "xhigh",
             "max",
             "ultra"
-          ]
+          ],
+          "context_tokens": 300000
         },
         "gpt-6-luna": {
           "tools": true,
@@ -45,7 +36,8 @@
             "high",
             "xhigh",
             "max"
-          ]
+          ],
+          "context_tokens": 300000
         },
         "gpt-6-sol": {
           "tools": true,
@@ -57,7 +49,8 @@
             "xhigh",
             "max",
             "ultra"
-          ]
+          ],
+          "context_tokens": 300000
         },
         "gpt-6.1-sol": {
           "tools": true,
@@ -69,7 +62,8 @@
             "xhigh",
             "max",
             "ultra"
-          ]
+          ],
+          "context_tokens": 300000
         },
         "gpt-6.1-terra": {
           "tools": true,
@@ -81,7 +75,8 @@
             "xhigh",
             "max",
             "ultra"
-          ]
+          ],
+          "context_tokens": 300000
         },
         "gpt-6.2-astra": {
           "tools": true,
@@ -93,7 +88,8 @@
             "xhigh",
             "max",
             "ultra"
-          ]
+          ],
+          "context_tokens": 300000
         },
         "gpt-6.2-sol": {
           "tools": true,
@@ -105,7 +101,8 @@
             "xhigh",
             "max",
             "ultra"
-          ]
+          ],
+          "context_tokens": 300000
         },
         "gpt-6.3-astra": {
           "tools": true,
@@ -115,8 +112,10 @@
             "medium",
             "high",
             "xhigh",
-            "max"
-          ]
+            "max",
+            "ultra"
+          ],
+          "context_tokens": 300000
         }
       }
     },

@@ -22,7 +22,7 @@ Sources: `scripts/generate.py` (`generated_model`, `sdk_protocol`, `effort_level
 ### [X] Hand-written providers and override models
 
 - A provider without a `models_dev` block is fully hand-written in `overrides.json`: `openai-chatgpt-oauth` (Codex OAuth) and `kie`.
-- Provider fields other than `models_dev` and `models` are copied as written, including `title`, `endpoints`, and the optional `session_header`.
+- Provider fields other than `models_dev` and `models` are copied as written, including `title`, `endpoints`, and the optional `session_header` and `client_version`.
 - Each override model is merged field by field over the generated entry with the same id (the override wins); an override model absent from models.dev is added as written.
 - Output models are sorted by id per provider, written as 2-space JSON.
 

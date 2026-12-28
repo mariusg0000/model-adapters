@@ -31,6 +31,7 @@ curl -s https://raw.githubusercontent.com/mariusg0000/model-adapters/main/model_
     "title": "<display name>",
     "endpoints": { "<protocol>": "<https base URL, optional {model}>" },   // one per protocol the provider uses
     "session_header": "<HTTP header name>",                              // optional
+    "client_version": "<Codex CLI version>",                             // required for oauth
     "openai_chat": {"include_stream_usage": bool, "include_reasoning_content": bool},   // optional
     "responses":   {"lite": bool},                                                     // optional
     "anthropic":   {"max_tokens": <positive int>},                                     // optional

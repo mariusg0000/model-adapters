@@ -20,7 +20,7 @@ HEADER_TOKEN = re.compile(r"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$")
 MODEL_PLACEHOLDER = "{model}"
 SAMPLE_MODEL_ID = "sample-model"
 
-PROVIDER_FIELDS = {"title", "auth_type", "default_protocol", "endpoints", "session_header",
+PROVIDER_FIELDS = {"title", "auth_type", "default_protocol", "endpoints", "session_header", "client_version",
                    "openai_chat", "responses", "anthropic", "models"}
 MODEL_FIELDS = {"tools", "reasoning", "reasoning_levels", "protocol", "openai_chat", "responses", "anthropic", "context_tokens"}
 CHAT_FIELDS = {"include_stream_usage", "include_reasoning_content"}
@@ -66,6 +66,10 @@ def check_provider_fields(where, provider, errors):
         header = provider["session_header"]
         if not isinstance(header, str) or not HEADER_TOKEN.fullmatch(header):
             errors.append(f"{where}.session_header: must be a non-empty HTTP token (RFC 7230 tchar)")
+    if provider.get("auth_type") == "oauth" or "client_version" in provider:
+        version = provider.get("client_version")
+        if not isinstance(version, str) or not HEADER_TOKEN.fullmatch(version):
+            errors.append(f"{where}.client_version: must be a non-empty HTTP token, required for auth_type oauth")
     endpoints = provider.get("endpoints")
     if not isinstance(endpoints, dict):
         errors.append(f"{where}.endpoints: required object")

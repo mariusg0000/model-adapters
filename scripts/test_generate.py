@@ -188,7 +188,7 @@ FIXTURE_OVERRIDES = {"providers": {
         "models_dev": {"provider": "src"}, "title": "Src", "auth_type": "api_key",
         "default_protocol": "openai-chat", "endpoints": {"openai-chat": "https://src.example.com/v1"}},
     "hand-provider": {
-        "title": "Hand", "endpoints": {"openai-responses": "https://hand.example.com/v1"},
+        "title": "Hand", "client_version": "1.2.3", "endpoints": {"openai-responses": "https://hand.example.com/v1"},
         "auth_type": "oauth", "default_protocol": "openai-responses", "responses": {"lite": False},
         "models": {"hand-model": {"tools": True, "reasoning": True, "reasoning_levels": ["low"]}}},
 }}
@@ -297,6 +297,14 @@ def catalog_with_provider(**changes):
 class ProviderFieldValidation(unittest.TestCase):
     def test_valid_catalog_with_title_endpoints_session_header_passes(self):
         self.assertEqual(validate.validate(catalog_with_provider()), [])
+
+    def test_client_version(self):
+        cases = [("api_key", None, True), ("api_key", "1.2.3", True), ("oauth", "1.2.3", True),
+                 ("oauth", None, False), ("oauth", "", False), ("oauth", "1 2", False), ("oauth", 1, False)]
+        for auth, version, valid in cases:
+            with self.subTest(auth=auth, version=version):
+                errors = validate.validate(catalog_with_provider(auth_type=auth, client_version=version))
+                self.assertEqual(not any("client_version" in e for e in errors), valid, errors)
 
     def test_missing_endpoint_for_default_protocol_is_error(self):
         errors = validate.validate(catalog_with_provider(endpoints={"anthropic-messages": "https://a.example.com"}))
