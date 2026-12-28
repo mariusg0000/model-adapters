@@ -144,6 +144,7 @@
         "openai-chat": "https://api.commandcode.ai/provider/v1",
         "anthropic-messages": "https://api.commandcode.ai/provider/v1"
       },
+      "session_header": "CommandCode-Session-Id",
       "openai_chat": {
         "include_stream_usage": true,
         "include_reasoning_content": true

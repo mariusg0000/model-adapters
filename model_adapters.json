@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 50,
+  "revision": 51,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -3950,6 +3950,7 @@
         "openai-chat": "https://api.commandcode.ai/provider/v1",
         "anthropic-messages": "https://api.commandcode.ai/provider/v1"
       },
+      "session_header": "CommandCode-Session-Id",
       "openai_chat": {
         "include_stream_usage": true,
         "include_reasoning_content": true
