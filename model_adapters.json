@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 53,
+  "revision": 54,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -4638,17 +4638,6 @@
           ],
           "context_tokens": 1048576
         },
-        "meta/muse-ember-1.1:free": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ]
-        },
         "meta/muse-spark-1.1": {
           "tools": true,
           "reasoning": true,
@@ -4760,11 +4749,6 @@
           "reasoning": true,
           "context_tokens": 256000
         },
-        "moonshotai/Kimi-K2.6": {
-          "tools": true,
-          "reasoning": true,
-          "context_tokens": 256000
-        },
         "moonshotai/Kimi-K2.7-Code": {
           "tools": true,
           "reasoning": true,
@@ -4820,15 +4804,6 @@
           "tools": true,
           "reasoning": true,
           "context_tokens": 262144
-        },
-        "recursive/flint-v1.0:free": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": [
-            "low",
-            "medium",
-            "high"
-          ]
         },
         "recursive/flint-v1.1:free": {
           "tools": true,
@@ -4897,26 +4872,7 @@
             "max"
           ]
         },
-        "stepfun/Step-5-Preview": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": [
-            "low",
-            "medium",
-            "high"
-          ],
-          "context_tokens": 1000000
-        },
         "subquadratic/subq-savant-1.4": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": [
-            "low",
-            "high",
-            "max"
-          ]
-        },
-        "subquadratic/subq-savant-1.4:free": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": [

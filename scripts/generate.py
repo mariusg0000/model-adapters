@@ -73,6 +73,8 @@ def generated_models(name, spec, default_protocol, models_dev):
         raise GenerationError(f"providers.{name}: unknown models.dev provider {spec['provider']!r}")
     mdev_models = mdev_provider.get("models") or {}
     ids = spec["only"] if "only" in spec else list(mdev_models)
+    exclude = set(spec.get("exclude") or [])
+    ids = [mid for mid in ids if mid not in exclude]
     models = {}
     for mid in ids:
         if mid not in mdev_models:

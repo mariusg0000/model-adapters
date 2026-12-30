@@ -118,6 +118,14 @@ class OnlyFilter(unittest.TestCase):
         self.assertEqual(list(providers["p"]["models"]), ["a"])
         self.assertIn("gone", stderr.getvalue())
 
+    def test_exclude_drops_listed_ids(self):
+        overrides = {"providers": {"p": {
+            "models_dev": {"provider": "src", "exclude": ["b"]},
+            "auth_type": "api_key", "default_protocol": "openai-chat"}}}
+        models_dev = {"src": {"models": {"a": mdev_model(), "b": mdev_model(), "c": mdev_model()}}}
+        providers = generate.build_providers(overrides, models_dev)
+        self.assertEqual(list(providers["p"]["models"]), ["a", "c"])
+
     def test_unknown_models_dev_provider_is_an_error(self):
         overrides = {"providers": {"p": {"models_dev": {"provider": "nope"}, "auth_type": "api_key",
                                          "default_protocol": "openai-chat"}}}

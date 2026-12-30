@@ -135,7 +135,8 @@
     },
     "commandcode": {
       "models_dev": {
-        "provider": "commandcode"
+        "provider": "commandcode",
+        "exclude": ["moonshotai/Kimi-K2.6", "stepfun/Step-5-Preview"]
       },
       "auth_type": "api_key",
       "default_protocol": "openai-chat",
@@ -261,16 +262,6 @@
           "reasoning": true,
           "reasoning_levels": ["low", "medium", "high", "xhigh", "max"]
         },
-        "meta/muse-ember-1.1:free": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": ["low", "medium", "high", "xhigh", "max"]
-        },
-        "recursive/flint-v1.0:free": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": ["low", "medium", "high"]
-        },
         "recursive/flint-v1.1:free": {
           "tools": true,
           "reasoning": true,
@@ -290,11 +281,6 @@
           "reasoning_levels": ["low", "medium", "high", "xhigh", "max"]
         },
         "subquadratic/subq-savant-1.4": {
-          "tools": true,
-          "reasoning": true,
-          "reasoning_levels": ["low", "high", "max"]
-        },
-        "subquadratic/subq-savant-1.4:free": {
           "tools": true,
           "reasoning": true,
           "reasoning_levels": ["low", "high", "max"]
