@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 52,
+  "revision": 53,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -4174,6 +4174,21 @@
             "max_tokens": 128000
           }
         },
+        "claude-opus-5-6": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "protocol": "anthropic-messages",
+          "anthropic": {
+            "max_tokens": 128000
+          }
+        },
         "claude-sonnet-4-6": {
           "tools": true,
           "reasoning": true,
@@ -4216,6 +4231,21 @@
             "max"
           ],
           "context_tokens": 1000000,
+          "protocol": "anthropic-messages",
+          "anthropic": {
+            "max_tokens": 128000
+          }
+        },
+        "claude-sonnet-5-6": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
           "protocol": "anthropic-messages",
           "anthropic": {
             "max_tokens": 128000
@@ -4376,6 +4406,16 @@
             "low",
             "medium",
             "high"
+          ]
+        },
+        "google/gemini-helium": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
           ]
         },
         "gpt-5.3-codex": {
@@ -4540,6 +4580,17 @@
             "max"
           ]
         },
+        "gpt-6.3-astra": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
         "inclusionai/ling-3.1-flash": {
           "tools": true,
           "reasoning": true,
@@ -4678,6 +4729,24 @@
             "max"
           ]
         },
+        "mistral/mistral-5-flash": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
+        "mistral/mistral-5-nano": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "mistral/mistral-large-4": {
           "tools": true,
           "reasoning": true,
@@ -4725,6 +4794,17 @@
             "max"
           ],
           "context_tokens": 1048576
+        },
+        "moonshotai/Kimi-K3.2-Flash": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
         },
         "nvidia/nemotron-3-ultra-550b-a55b": {
           "tools": true,
@@ -4845,6 +4925,15 @@
             "max"
           ]
         },
+        "subquadratic/subq-savant-1.5": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "tencent/hy3-paid": {
           "tools": true,
           "reasoning": true,
@@ -4877,6 +4966,13 @@
             "high"
           ],
           "context_tokens": 1048576
+        },
+        "tencent/hy4.1-flash": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "high"
+          ]
         },
         "thinkingmachines/inkling": {
           "tools": true,
