@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 54,
+  "revision": 55,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -1763,11 +1763,6 @@
           ],
           "context_tokens": 1048576
         },
-        "microsoft/phi-4": {
-          "tools": false,
-          "reasoning": false,
-          "context_tokens": 16384
-        },
         "minimax/minimax-m2.5": {
           "tools": true,
           "reasoning": true,
@@ -1806,11 +1801,6 @@
             "max"
           ],
           "context_tokens": 1048576
-        },
-        "mistralai/codestral-2508": {
-          "tools": true,
-          "reasoning": false,
-          "context_tokens": 256000
         },
         "mistralai/ministral-14b-2512": {
           "tools": true,
@@ -3571,6 +3561,16 @@
           ],
           "context_tokens": 1048576
         },
+        "z-ai/glm-5.4:tee": {
+          "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "context_tokens": 262144
+        },
         "z-ai/glm-5v-turbo": {
           "tools": true,
           "reasoning": true,
@@ -3872,7 +3872,7 @@
             "high",
             "max"
           ],
-          "context_tokens": 1048576
+          "context_tokens": 262144
         }
       }
     },
