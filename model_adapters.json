@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 55,
+  "revision": 56,
   "providers": {
     "openai-chatgpt-oauth": {
       "auth_type": "oauth",
@@ -3065,6 +3065,11 @@
           "reasoning": true,
           "context_tokens": 131072
         },
+        "river/river-1-base": {
+          "tools": false,
+          "reasoning": false,
+          "context_tokens": 1048576
+        },
         "sakana/fugu-max": {
           "tools": true,
           "reasoning": true,
@@ -3297,6 +3302,20 @@
         },
         "upstage/solar-mini-4-5": {
           "tools": true,
+          "reasoning": true,
+          "reasoning_levels": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "context_tokens": 524288
+        },
+        "upstage/solar-mini4": {
+          "tools": false,
           "reasoning": true,
           "reasoning_levels": [
             "none",
